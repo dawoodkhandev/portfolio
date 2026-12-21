@@ -31,7 +31,7 @@ export const navLinks = [
 
 export const about = {
   paragraph:
-    "I'm an incoming Computer Science student at the University of Waterloo (Honours, Co-op) who loves building things end-to-end. I design and ship full-stack AI products — from the data pipelines and backend to the polished interface — with a focus on tools people genuinely use. Recently I've been deep in the Anthropic and OpenAI APIs, RAG, and React Native.",
+    "I'm a first-year Computer Science student at the University of Waterloo (Honours, Co-op) who loves building things end-to-end. I design and ship full-stack AI products — from the data pipelines and backend to the polished interface — with a focus on tools people genuinely use. Recently I've been deep in the Anthropic and OpenAI APIs, RAG, and React Native.",
   stats: [
     { value: "500M+", label: "Views Driven" },
     { value: "1,200+", label: "Locations Indexed" },
@@ -233,8 +233,20 @@ export const skillGroups: { title: string; items: Skill[] }[] = [
   },
 ];
 
-/** Work experience — rendered as a vertical timeline. */
-export const experience = [
+/** Work experience — rendered as a vertical timeline.
+ *  `secondary: true` entries are hidden behind the "Show more" toggle. */
+export type Job = {
+  role: string;
+  company: string;
+  companyUrl?: string;
+  location: string;
+  period: string;
+  bullets: string[];
+  tags: string[];
+  secondary?: boolean;
+};
+
+export const experience: Job[] = [
   {
     role: "Research Assistant",
     company: "University of Waterloo",
@@ -253,10 +265,10 @@ export const experience = [
     company: "Osynth",
     companyUrl: "https://osynth.ai" as string | undefined,
     location: "Remote · San Francisco, CA",
-    period: "Aug 2026 – Oct 2026",
+    period: "Sept 2026 – Oct 2026",
     bullets: [
-      "Worked directly with the founder of Osynth, an a16z Speedrun-backed AI startup building an AI growth engine for creator-led marketing.",
-      "Designed and built a full redesign of the marketing site front end in React / TypeScript — a dark, editorial UI with an animated canvas starfield hero and interactive cursor-driven lighting.",
+      "Built the web and product side of Osynth, an a16z Speedrun–backed AI startup that predicts content virality and helps creators produce content — working directly with the founder on the product.",
+      "Redesigned and rebuilt the marketing site in Next.js, owning the work from design through deployment.",
     ],
     tags: ["React", "TypeScript", "Next.js", "UI/UX"],
   },
@@ -282,6 +294,7 @@ export const experience = [
       "Built and deployed a production retail store locator indexing 1,200+ locations with mapping APIs and geospatial search, directly enabling new retail partnerships.",
     ],
     tags: ["Mapping APIs", "Geospatial Search", "JavaScript"],
+    secondary: true,
   },
 ];
 
@@ -292,7 +305,7 @@ export const education = [
     detail: "Bachelor of Computer Science (Honours, Co-op)",
     period: "Sept 2026 – Present",
     location: "Waterloo, ON",
-    note: "Incoming",
+    note: "1A · First Year",
   },
   {
     school: "Jean Augustine Secondary School",

@@ -60,7 +60,7 @@ export default function OpengraphImage() {
             color: "#a1a1aa",
           }}
         >
-          Incoming Computer Science @ University of Waterloo
+          Computer Science @ University of Waterloo
         </div>
       </div>
     ),

@@ -1,8 +1,17 @@
+"use client";
+
+import { useState } from "react";
 import { experience } from "@/lib/data";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 
 export default function Experience() {
+  const [showAll, setShowAll] = useState(false);
+
+  const primary = experience.filter((job) => !job.secondary);
+  const secondaryCount = experience.length - primary.length;
+  const visible = showAll ? experience : primary;
+
   return (
     <section id="experience" className="mx-auto max-w-4xl px-6 py-24">
       <Reveal>
@@ -15,7 +24,7 @@ export default function Experience() {
 
       {/* Timeline: a vertical rule with a node per role. */}
       <div className="relative border-l border-accent/30 pl-8 sm:pl-12">
-        {experience.map((job, i) => (
+        {visible.map((job, i) => (
           <Reveal key={job.company} delay={i * 120}>
             <div className="relative pb-12 last:pb-0">
               {/* Node on the timeline. */}
@@ -67,6 +76,19 @@ export default function Experience() {
           </Reveal>
         ))}
       </div>
+
+      {secondaryCount > 0 && (
+        <div className="mt-4 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAll((v) => !v)}
+            aria-expanded={showAll}
+            className="rounded-full border border-accent/30 px-5 py-2 font-mono text-xs text-accent/90 transition-colors hover:border-accent/60 hover:bg-accent/5"
+          >
+            {showAll ? "Show less" : `Show ${secondaryCount} more`}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Incoming Computer Science student at the University of Waterloo. I build full-stack AI products end-to-end.";
+  "Computer Science student at the University of Waterloo. I build full-stack AI products end-to-end.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
